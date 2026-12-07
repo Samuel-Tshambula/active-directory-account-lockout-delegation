@@ -96,3 +96,5 @@ Get-ADUser -Identity MKabeya -Properties LockedOut |
 
 # Débloquer le compte depuis une session disposant des droits appropriés
 Unlock-ADAccount -Identity MKabeya
+
+- [Délégation au Helpdesk](docs/03-delegation-helpdesk.md)
