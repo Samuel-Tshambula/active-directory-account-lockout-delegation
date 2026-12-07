@@ -68,3 +68,5 @@ Connecte-toi avec le compte `PIlunga`, puis vérifie que tu peux déverrouiller 
 Le test confirme que `PIlunga` peut effectuer l’opération grâce à la délégation, sans disposer de droits d’administrateur du domaine.
 
 ![Test de déblocage avec le compte du support](../screenshots/08-test-deblocage-helpdesk.png)
+
+[Cliquer pour passer à l'étape suivante](./04-tests-et-resultats.md)
