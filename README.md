@@ -47,10 +47,9 @@ Ce projet couvre le diagnostic des verrouillages de comptes, leur déverrouillag
 ## Documentation détaillée
 
 - [Présentation du projet](docs/01-presentation.md)
-- [Environnement du lab](docs/02-environnement.md)
-- [Diagnostic et déverrouillage](docs/03-diagnostic-et-deverrouillage.md)
-- [Délégation au Helpdesk](docs/04-delegation-helpdesk.md)
-- [Tests et résultats](docs/05-tests-et-resultats.md)
+- [Diagnostic et déverrouillage](docs/02-diagnostic-et-deverrouillage.md)
+- [Délégation au Helpdesk](docs/03-delegation-helpdesk.md)
+- [Tests et résultats](docs/04-tests-et-resultats.md)
 
 ## Captures d'écran
 
