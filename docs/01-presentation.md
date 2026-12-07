@@ -15,4 +15,4 @@ Ce projet pratique porte sur la gestion des verrouillages et des réinitialisati
 
 Les manipulations sont réalisées dans un environnement de laboratoire avec des comptes de test.
 
-[Cliquer pour passer à l'étape suivante](docs/02-diagnostic-et-deverrouillage.md)
+[Cliquer pour passer à l'étape suivante](./02-diagnostic-et-deverrouillage.md)
