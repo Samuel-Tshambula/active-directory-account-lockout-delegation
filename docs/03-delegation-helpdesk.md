@@ -1,72 +1,70 @@
-# Délégation au support Helpdesk
+## Délégation de contrôle au support sur l’OU RH
 
-Cette procédure explique comment permettre au technicien `PIlunga` de réinitialiser les mots de passe et de déverrouiller les comptes de l’OU `WAZI BANK/RH`, sans lui donner de droits d’administrateur du domaine.
+**Objectif :** permettre au technicien `PIlunga` de réinitialiser les mots de passe et de débloquer les comptes de l’OU RH, sans lui donner de droits d’administrateur du domaine.
 
-## 1. Déléguer la réinitialisation des mots de passe
+### 1. Ouvrir la délégation de contrôle
 
-Dans ADUC (`dsa.msc`) :
+Dans `dsa.msc`, fais un clic droit sur l’OU **RH**, puis sélectionne **Délégation de contrôle**.
 
-1. Faire un clic droit sur l’OU `WAZI BANK/RH`.
-2. Cliquer sur **Délégation de contrôle**.
-3. Cliquer sur **Suivant**.
-4. Ajouter `PIlunga`, puis cliquer sur **OK**.
-5. Sélectionner **Réinitialiser les mots de passe utilisateur et forcer le changement de mot de passe à la prochaine ouverture de session**.
-6. Cliquer sur **Suivant**, puis sur **Terminer**.
+![Clic droit sur l’OU](../screenshots/07a-delegation-clic-droit.png)
 
-![Délégation de la réinitialisation](../screenshots/07c-delegation-reinitialiser-coche.png)
+### 2. Ajouter le technicien du support
 
-Cette délégation limite les opérations à l’OU `RH`. Aucun droit d’administrateur du domaine n’est accordé.
+Dans l’assistant de délégation :
 
-## 2. Déléguer le déverrouillage des comptes
+1. Clique sur **Suivant**.
+2. Clique sur **Ajouter**.
+3. Sélectionne le technicien `PIlunga`.
+4. Clique sur **OK**, puis sur **Suivant**.
 
-Dans ADUC :
+![Ajout du technicien](../screenshots/07b-delegation-ajout-support.png)
 
-1. Faire un clic droit sur l’OU `WAZI BANK/RH`.
-2. Cliquer sur **Délégation de contrôle**.
-3. Sélectionner `PIlunga`.
-4. Choisir **Créer une tâche personnalisée à déléguer**.
-5. Sélectionner **Uniquement les objets suivants dans le dossier**.
-6. Cocher **Objets Utilisateur**.
-7. Sélectionner **Autorisations spécifiques**.
-8. Autoriser les propriétés suivantes :
-   - **Lire lockoutTime** ;
-   - **Écrire lockoutTime**.
+### 3. Déléguer la réinitialisation des mots de passe
 
-Les autorisations **Lire et écrire lockoutTime** permettent au support de consulter et modifier l’état de verrouillage des comptes concernés.
+Sélectionne la tâche commune :
 
-## 3. Vérifier la délégation
+**Réinitialiser les mots de passe utilisateur et forcer le changement de mot de passe à la prochaine ouverture de session**
 
-Se connecter sur `CLIENT1-AD01` avec le compte `PIlunga`, puis ouvrir ADUC avec les droits disponibles sur le domaine.
+Clique ensuite sur **Suivant**, puis sur **Terminer**.
 
-Depuis cette session :
+![Réinitialiser coché](../screenshots/07c-delegation-reinitialiser-coche.png)
 
-1. Localiser le compte `MKabeya` dans l’OU `WAZI BANK/RH`.
-2. Réinitialiser son mot de passe.
-3. Déverrouiller son compte.
-4. Vérifier qu’un compte situé dans une autre OU, comme `JMbuyi`, ne peut pas être modifié.
+### 4. Déléguer le déblocage des comptes
 
-Ces tests permettent de confirmer que les droits sont limités à l’OU `RH`.
+Pour déléguer le déverrouillage, lance une nouvelle fois **Délégation de contrôle** sur l’OU RH.
 
-## 4. Opérations PowerShell
+Sélectionne :
 
-Depuis une session disposant des droits délégués :
+- **Créer une tâche personnalisée à déléguer** ;
+- puis **Suivant**.
 
-```powershell
-# Vérifier l'état du compte MKabeya
-Get-ADUser -Identity MKabeya -Properties LockedOut |
-    Select-Object Name, SamAccountName, LockedOut
-```
+![Tâche personnalisée](../screenshots/07d-delegation-tache-personnalisee.png)
 
-```powershell
-# Déverrouiller le compte MKabeya
-Unlock-ADAccount -Identity MKabeya
-```
+### 5. Limiter la délégation aux objets utilisateur
 
-## 5. Test de limitation des droits
+Choisis :
 
-Il est important de vérifier deux situations :
+- **Seulement les objets suivants du dossier** ;
+- **Objets Utilisateur**.
 
-- `PIlunga` peut réinitialiser et déverrouiller `MKabeya`, qui se trouve dans l’OU `RH`.
-- `PIlunga` ne peut pas modifier `JMbuyi` ou un autre compte situé hors de l’OU `RH`.
+![Objets utilisateur](../screenshots/07e-delegation-objets-utilisateur.png)
 
-Ce test démontre que la délégation respecte le principe du moindre privilège.
+### 6. Autoriser les propriétés de verrouillage
+
+Dans les autorisations, choisis :
+
+- **Spécifiques aux propriétés** ;
+- **Lire lockoutTime** ;
+- **Écrire lockoutTime**.
+
+Termine l’assistant en cliquant sur **Suivant**, puis **Terminer**.
+
+![lockoutTime lecture et écriture](../screenshots/07f-delegation-lockouttime.png)
+
+## Test avec le compte du support
+
+Connecte-toi avec le compte `PIlunga`, puis vérifie que tu peux déverrouiller le compte `MKabeya` dans l’OU RH.
+
+Le test confirme que `PIlunga` peut effectuer l’opération grâce à la délégation, sans disposer de droits d’administrateur du domaine.
+
+![Test de déblocage avec le compte du support](../screenshots/08-test-deblocage-helpdesk.png)
