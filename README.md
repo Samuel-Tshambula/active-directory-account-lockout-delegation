@@ -18,7 +18,7 @@ Ce projet couvre le diagnostic des verrouillages de comptes, leur déverrouillag
 
 | Élément | Valeur |
 |---|---|
-| Domaine | `lab.local` |
+| Domaine | `wazi.lan` |
 | Contrôleur de domaine | Windows Server |
 | Poste client | Windows joint au domaine |
 | Structure | OU Utilisateurs, OU Support |
